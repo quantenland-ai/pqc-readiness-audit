@@ -61,6 +61,20 @@ def scan_ssh(
         proc = subprocess.CompletedProcess(cmd, 1, stdout, stderr + "\ntimeout")
 
     keys = parse_ssh_keyscan(proc.stdout)
+    stderr = proc.stderr or ""
+    if not keys and "Unknown key type" in stderr:
+        # OpenSSH >= 10 removed DSA and ed448 keyscan support; an unknown type
+        # in -t aborts the whole scan with no output. Retry with the set every
+        # supported OpenSSH version accepts.
+        retry = subprocess.run(
+            cmd[: cmd.index("-t") + 1] + ["rsa,ecdsa,ed25519", host],
+            capture_output=True,
+            text=True,
+            timeout=timeout + 2,
+            check=False,
+        )
+        keys = parse_ssh_keyscan(retry.stdout)
+        stderr = (stderr + "\n" + retry.stderr).strip()
     asset = f"{host}:{port}"
     findings = []
     for key in keys:
@@ -86,7 +100,7 @@ def scan_ssh(
         "generated_at": utc_now(),
         "target": {"host": host, "port": port},
         "host_keys": keys,
-        "stderr": (proc.stderr or "").strip()[-2000:] or None,
+        "stderr": stderr.strip()[-2000:] or None,
         "findings": findings,
         "notes": (
             "ssh-keyscan lists offered host-key types. It does not enumerate "
