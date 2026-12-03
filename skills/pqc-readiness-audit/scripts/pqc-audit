@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Thin wrapper so agents can invoke ./scripts/pqc-audit …
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "${DIR}/pqc_audit.py" "$@"

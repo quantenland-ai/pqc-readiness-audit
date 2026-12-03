@@ -1,0 +1,20 @@
+{
+  "name": "pqc-readiness-audit",
+  "version": "1.0.0",
+  "description": "Local, read-only post-quantum cryptography readiness audit skill. Inventory TLS, SSH, certificates, and code; classify against CNSA 1.0/2.0 from NSA CSA PP-26-4956; produce a remediation report. No telemetry.",
+  "author": {
+    "name": "Quantenland AI"
+  },
+  "homepage": "https://github.com/quantenland-ai/pqc-readiness-audit",
+  "repository": "https://github.com/quantenland-ai/pqc-readiness-audit",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pqc",
+    "post-quantum",
+    "cryptography",
+    "cnsa",
+    "tls",
+    "security",
+    "audit"
+  ]
+}

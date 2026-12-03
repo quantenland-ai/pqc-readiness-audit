@@ -1,0 +1,2 @@
+id,product_make,product_model,patch_level,owner,environment,exposure,functions,where_used,algorithm,usage,parameters,cnsa_status,quantum_vulnerable,long_lived_data,mission_critical,internet_facing,widely_depended_on,firmware_or_hw_rot,data_longevity_years,csa_action,status,path_forward,notes
+example-lb-01,,,,,,,tls,,,,key_establishment,,,,,,,,,,,,,,

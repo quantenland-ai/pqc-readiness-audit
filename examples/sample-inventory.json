@@ -1,0 +1,710 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-03T09:44:39Z",
+  "scanner": "pqc-audit-merge",
+  "authorization": "Operator must confirm scans were authorized. This file does not prove authorization.",
+  "summary": {
+    "finding_count": 6,
+    "by_cnsa_status": {
+      "below_cnsa_1_0": 1,
+      "cnsa_2_0": 1,
+      "cnsa_2_0_path": 1,
+      "not_approved": 3
+    },
+    "quantum_vulnerable_count": 4
+  },
+  "assets": [
+    {
+      "id": "www-example-com-443",
+      "asset": "www.example.com:443",
+      "product": {
+        "make": "Example",
+        "model": "edge-lb",
+        "patch_level": "2026.11"
+      },
+      "owner": "platform-security",
+      "exposure": "internet-facing",
+      "functions": [
+        "certificate",
+        "key_establishment",
+        "protocol",
+        "symmetric"
+      ],
+      "algorithms": [
+        {
+          "usage": "protocol",
+          "name": "TLSv1.3",
+          "bits": null,
+          "cnsa_status": "cnsa_2_0_path",
+          "quantum_vulnerable": false
+        },
+        {
+          "usage": "symmetric",
+          "name": "TLS_AES_256_GCM_SHA384",
+          "bits": null,
+          "cnsa_status": "cnsa_2_0",
+          "quantum_vulnerable": false
+        },
+        {
+          "usage": "key_establishment",
+          "name": "X25519, 253 bits",
+          "bits": null,
+          "cnsa_status": "not_approved",
+          "quantum_vulnerable": true
+        },
+        {
+          "usage": "certificate",
+          "name": "P-256",
+          "bits": 256,
+          "cnsa_status": "not_approved",
+          "quantum_vulnerable": true
+        }
+      ],
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false
+      },
+      "data_longevity_years": null,
+      "findings": [
+        {
+          "source": "tls",
+          "asset": "www.example.com:443",
+          "algorithm": "TLSv1.3",
+          "usage": "protocol",
+          "detail": "Negotiated protocol TLSv1.3",
+          "evidence": "TLSv1.3",
+          "classification": {
+            "cnsa_status": "cnsa_2_0_path",
+            "display_name": "TLS 1.3",
+            "family": "tls",
+            "quantum_vulnerable": false,
+            "notes": "CSA \u00a72: upgrade TLS-enabled servers to TLS 1.3 where possible; configure key establishment separately."
+          },
+          "risk": {
+            "score": 2,
+            "tier": "P4",
+            "method": "heuristic",
+            "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+          },
+          "flags": {
+            "long_lived_data": true,
+            "mission_critical": true,
+            "internet_facing": true,
+            "widely_depended_on": true,
+            "firmware_or_hw_rot": false,
+            "data_longevity_years": null,
+            "owner": "platform-security",
+            "product_make": "Example",
+            "product_model": "edge-lb",
+            "patch_level": "2026.11",
+            "exposure": "internet-facing"
+          }
+        },
+        {
+          "source": "tls",
+          "asset": "www.example.com:443",
+          "algorithm": "TLS_AES_256_GCM_SHA384",
+          "usage": "symmetric",
+          "detail": "Negotiated TLS cipher",
+          "evidence": "TLS_AES_256_GCM_SHA384",
+          "classification": {
+            "cnsa_status": "cnsa_2_0",
+            "display_name": "AES-256",
+            "family": "aes",
+            "quantum_vulnerable": false,
+            "notes": "CNSA 2.0 and CNSA 1.0 both specify AES with 256-bit keys."
+          },
+          "risk": {
+            "score": 0,
+            "tier": "P4",
+            "method": "heuristic",
+            "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+          },
+          "flags": {
+            "long_lived_data": true,
+            "mission_critical": true,
+            "internet_facing": true,
+            "widely_depended_on": true,
+            "firmware_or_hw_rot": false,
+            "data_longevity_years": null,
+            "owner": "platform-security",
+            "product_make": "Example",
+            "product_model": "edge-lb",
+            "patch_level": "2026.11",
+            "exposure": "internet-facing"
+          }
+        },
+        {
+          "source": "tls",
+          "asset": "www.example.com:443",
+          "algorithm": "X25519, 253 bits",
+          "usage": "key_establishment",
+          "detail": "Server ephemeral key / group",
+          "evidence": "X25519, 253 bits",
+          "classification": {
+            "cnsa_status": "not_approved",
+            "display_name": "X25519",
+            "family": "ecdh",
+            "quantum_vulnerable": true,
+            "notes": "X25519 is not a CNSA 1.0 (P-384) or CNSA 2.0 (ML-KEM-1024) parameter."
+          },
+          "risk": {
+            "score": 13,
+            "tier": "P1",
+            "method": "heuristic",
+            "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+          },
+          "flags": {
+            "long_lived_data": true,
+            "mission_critical": true,
+            "internet_facing": true,
+            "widely_depended_on": true,
+            "firmware_or_hw_rot": false,
+            "data_longevity_years": null,
+            "owner": "platform-security",
+            "product_make": "Example",
+            "product_model": "edge-lb",
+            "patch_level": "2026.11",
+            "exposure": "internet-facing"
+          }
+        },
+        {
+          "source": "tls",
+          "asset": "www.example.com:443",
+          "algorithm": "P-256",
+          "bits": 256,
+          "usage": "certificate",
+          "detail": "Peer certificate public key",
+          "evidence": "NIST CURVE: P-256",
+          "classification": {
+            "cnsa_status": "not_approved",
+            "display_name": "P-256",
+            "family": "ec",
+            "quantum_vulnerable": true,
+            "notes": "CSA \u00a71 lists elliptic curves other than P-384 or P-521 as not approved in CNSA 2.0 or 1.0."
+          },
+          "risk": {
+            "score": 13,
+            "tier": "P1",
+            "method": "heuristic",
+            "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+          },
+          "flags": {
+            "long_lived_data": true,
+            "mission_critical": true,
+            "internet_facing": true,
+            "widely_depended_on": true,
+            "firmware_or_hw_rot": false,
+            "data_longevity_years": null,
+            "owner": "platform-security",
+            "product_make": "Example",
+            "product_model": "edge-lb",
+            "patch_level": "2026.11",
+            "exposure": "internet-facing"
+          }
+        }
+      ],
+      "risk": {
+        "cnsa_status": "not_approved",
+        "tier": "P1",
+        "score": 13
+      }
+    },
+    {
+      "id": "git-example-com-22",
+      "asset": "git.example.com:22",
+      "product": {
+        "make": "Example",
+        "model": "edge-lb",
+        "patch_level": "2026.11"
+      },
+      "owner": "platform-security",
+      "exposure": "internet-facing",
+      "functions": [
+        "host_key"
+      ],
+      "algorithms": [
+        {
+          "usage": "host_key",
+          "name": "ssh-ed25519",
+          "bits": null,
+          "cnsa_status": "not_approved",
+          "quantum_vulnerable": true
+        }
+      ],
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false
+      },
+      "data_longevity_years": null,
+      "findings": [
+        {
+          "source": "ssh",
+          "asset": "git.example.com:22",
+          "algorithm": "ssh-ed25519",
+          "usage": "host_key",
+          "detail": "SSH host key of type ssh-ed25519",
+          "evidence": "ssh-ed25519",
+          "classification": {
+            "cnsa_status": "not_approved",
+            "display_name": "EdDSA",
+            "family": "eddsa",
+            "quantum_vulnerable": true,
+            "notes": "The advisory lists EdDSA as not approved in CNSA 2.0 or CNSA 1.0."
+          },
+          "risk": {
+            "score": 13,
+            "tier": "P1",
+            "method": "heuristic",
+            "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+          },
+          "flags": {
+            "long_lived_data": true,
+            "mission_critical": true,
+            "internet_facing": true,
+            "widely_depended_on": true,
+            "firmware_or_hw_rot": false,
+            "data_longevity_years": null,
+            "owner": "platform-security",
+            "product_make": "Example",
+            "product_model": "edge-lb",
+            "patch_level": "2026.11",
+            "exposure": "internet-facing"
+          }
+        }
+      ],
+      "risk": {
+        "cnsa_status": "not_approved",
+        "tier": "P1",
+        "score": 13
+      }
+    },
+    {
+      "id": "etc-pki-ca-trust-example-root-pem",
+      "asset": "/etc/pki/ca-trust/example-root.pem",
+      "product": {
+        "make": "Example",
+        "model": "edge-lb",
+        "patch_level": "2026.11"
+      },
+      "owner": "platform-security",
+      "exposure": "internet-facing",
+      "functions": [
+        "certificate"
+      ],
+      "algorithms": [
+        {
+          "usage": "certificate",
+          "name": "RSA",
+          "bits": 2048,
+          "cnsa_status": "below_cnsa_1_0",
+          "quantum_vulnerable": true
+        }
+      ],
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false
+      },
+      "data_longevity_years": null,
+      "findings": [
+        {
+          "source": "certs",
+          "asset": "/etc/pki/ca-trust/example-root.pem",
+          "algorithm": "RSA",
+          "bits": 2048,
+          "usage": "certificate",
+          "detail": "Certificate public key",
+          "evidence": "Public-Key: (2048 bit)",
+          "classification": {
+            "cnsa_status": "below_cnsa_1_0",
+            "display_name": "RSA-2048",
+            "family": "rsa",
+            "quantum_vulnerable": true,
+            "notes": "CNSA 1.0 requires a minimum 3072-bit RSA modulus. CSA \u00a73: verify RSA 3K or P-384 as the base size for roots."
+          },
+          "risk": {
+            "score": 13,
+            "tier": "P1",
+            "method": "heuristic",
+            "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+          },
+          "flags": {
+            "long_lived_data": true,
+            "mission_critical": true,
+            "internet_facing": true,
+            "widely_depended_on": true,
+            "firmware_or_hw_rot": false,
+            "data_longevity_years": null,
+            "owner": "platform-security",
+            "product_make": "Example",
+            "product_model": "edge-lb",
+            "patch_level": "2026.11",
+            "exposure": "internet-facing"
+          }
+        }
+      ],
+      "risk": {
+        "cnsa_status": "below_cnsa_1_0",
+        "tier": "P1",
+        "score": 13
+      }
+    }
+  ],
+  "findings": [
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "TLSv1.3",
+      "usage": "protocol",
+      "detail": "Negotiated protocol TLSv1.3",
+      "evidence": "TLSv1.3",
+      "classification": {
+        "cnsa_status": "cnsa_2_0_path",
+        "display_name": "TLS 1.3",
+        "family": "tls",
+        "quantum_vulnerable": false,
+        "notes": "CSA \u00a72: upgrade TLS-enabled servers to TLS 1.3 where possible; configure key establishment separately."
+      },
+      "risk": {
+        "score": 2,
+        "tier": "P4",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "TLS_AES_256_GCM_SHA384",
+      "usage": "symmetric",
+      "detail": "Negotiated TLS cipher",
+      "evidence": "TLS_AES_256_GCM_SHA384",
+      "classification": {
+        "cnsa_status": "cnsa_2_0",
+        "display_name": "AES-256",
+        "family": "aes",
+        "quantum_vulnerable": false,
+        "notes": "CNSA 2.0 and CNSA 1.0 both specify AES with 256-bit keys."
+      },
+      "risk": {
+        "score": 0,
+        "tier": "P4",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "X25519, 253 bits",
+      "usage": "key_establishment",
+      "detail": "Server ephemeral key / group",
+      "evidence": "X25519, 253 bits",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "X25519",
+        "family": "ecdh",
+        "quantum_vulnerable": true,
+        "notes": "X25519 is not a CNSA 1.0 (P-384) or CNSA 2.0 (ML-KEM-1024) parameter."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "P-256",
+      "bits": 256,
+      "usage": "certificate",
+      "detail": "Peer certificate public key",
+      "evidence": "NIST CURVE: P-256",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "P-256",
+        "family": "ec",
+        "quantum_vulnerable": true,
+        "notes": "CSA \u00a71 lists elliptic curves other than P-384 or P-521 as not approved in CNSA 2.0 or 1.0."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "ssh",
+      "asset": "git.example.com:22",
+      "algorithm": "ssh-ed25519",
+      "usage": "host_key",
+      "detail": "SSH host key of type ssh-ed25519",
+      "evidence": "ssh-ed25519",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "EdDSA",
+        "family": "eddsa",
+        "quantum_vulnerable": true,
+        "notes": "The advisory lists EdDSA as not approved in CNSA 2.0 or CNSA 1.0."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "certs",
+      "asset": "/etc/pki/ca-trust/example-root.pem",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "usage": "certificate",
+      "detail": "Certificate public key",
+      "evidence": "Public-Key: (2048 bit)",
+      "classification": {
+        "cnsa_status": "below_cnsa_1_0",
+        "display_name": "RSA-2048",
+        "family": "rsa",
+        "quantum_vulnerable": true,
+        "notes": "CNSA 1.0 requires a minimum 3072-bit RSA modulus. CSA \u00a73: verify RSA 3K or P-384 as the base size for roots."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    }
+  ],
+  "quantum_vulnerable_tracker": [
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "X25519, 253 bits",
+      "usage": "key_establishment",
+      "detail": "Server ephemeral key / group",
+      "evidence": "X25519, 253 bits",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "X25519",
+        "family": "ecdh",
+        "quantum_vulnerable": true,
+        "notes": "X25519 is not a CNSA 1.0 (P-384) or CNSA 2.0 (ML-KEM-1024) parameter."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "P-256",
+      "bits": 256,
+      "usage": "certificate",
+      "detail": "Peer certificate public key",
+      "evidence": "NIST CURVE: P-256",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "P-256",
+        "family": "ec",
+        "quantum_vulnerable": true,
+        "notes": "CSA \u00a71 lists elliptic curves other than P-384 or P-521 as not approved in CNSA 2.0 or 1.0."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "ssh",
+      "asset": "git.example.com:22",
+      "algorithm": "ssh-ed25519",
+      "usage": "host_key",
+      "detail": "SSH host key of type ssh-ed25519",
+      "evidence": "ssh-ed25519",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "EdDSA",
+        "family": "eddsa",
+        "quantum_vulnerable": true,
+        "notes": "The advisory lists EdDSA as not approved in CNSA 2.0 or CNSA 1.0."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    },
+    {
+      "source": "certs",
+      "asset": "/etc/pki/ca-trust/example-root.pem",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "usage": "certificate",
+      "detail": "Certificate public key",
+      "evidence": "Public-Key: (2048 bit)",
+      "classification": {
+        "cnsa_status": "below_cnsa_1_0",
+        "display_name": "RSA-2048",
+        "family": "rsa",
+        "quantum_vulnerable": true,
+        "notes": "CNSA 1.0 requires a minimum 3072-bit RSA modulus. CSA \u00a73: verify RSA 3K or P-384 as the base size for roots."
+      },
+      "risk": {
+        "score": 13,
+        "tier": "P1",
+        "method": "heuristic",
+        "disclaimer": "Heuristic scoring for operator triage. Not an official NSA, CISA, or CNSS risk formula. Factors follow the advisory's priority flags: long-term data protection, mission criticality, internet-facing exposure, wide dependence, plus firmware / hardware roots of trust from the 2 Dec 2026 NSA press release."
+      },
+      "flags": {
+        "long_lived_data": true,
+        "mission_critical": true,
+        "internet_facing": true,
+        "widely_depended_on": true,
+        "firmware_or_hw_rot": false,
+        "data_longevity_years": null,
+        "owner": "platform-security",
+        "product_make": "Example",
+        "product_model": "edge-lb",
+        "patch_level": "2026.11",
+        "exposure": "internet-facing"
+      }
+    }
+  ]
+}

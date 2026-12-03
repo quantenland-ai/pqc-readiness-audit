@@ -1,0 +1,19 @@
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN = example.com
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBdummy
+-----END CERTIFICATE-----
+---
+No client certificate CA names sent
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Cipher: TLS_AES_256_GCM_SHA384
+Server Temp Key: X25519, 253 bits
+Negotiated TLS1.3 group: X25519
+ALPN protocol: http/1.1
+---

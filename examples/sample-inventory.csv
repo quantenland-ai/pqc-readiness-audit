@@ -1,0 +1,7 @@
+id,asset,source,product_make,product_model,patch_level,owner,exposure,usage,algorithm,bits,cnsa_status,quantum_vulnerable,long_lived_data,mission_critical,internet_facing,widely_depended_on,firmware_or_hw_rot,data_longevity_years,risk_tier,risk_score,detail
+1,www.example.com:443,tls,,,,,internet-facing,protocol,TLSv1.3,,cnsa_2_0_path,False,True,False,True,False,False,,P4,2,Negotiated protocol TLSv1.3
+2,www.example.com:443,tls,,,,,internet-facing,symmetric,TLS_AES_256_GCM_SHA384,,cnsa_2_0,False,True,False,True,False,False,,P4,0,Negotiated TLS cipher
+3,www.example.com:443,tls,,,,,internet-facing,key_establishment,"X25519, 253 bits",,not_approved,True,True,False,True,False,False,,P2,9,Server ephemeral key / group
+4,www.example.com:443,tls,,,,,internet-facing,certificate,P-256,256,not_approved,True,True,False,True,False,False,,P2,9,Peer certificate public key
+5,git.example.com:22,ssh,,,,,internet-facing,host_key,ssh-ed25519,,not_approved,True,True,False,True,False,False,,P2,9,SSH host key of type ssh-ed25519
+6,/etc/pki/ca-trust/example-root.pem,certs,,,,,internet-facing,certificate,RSA,2048,below_cnsa_1_0,True,True,False,True,False,False,,P2,9,Certificate public key

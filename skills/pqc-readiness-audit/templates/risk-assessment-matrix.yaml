@@ -1,0 +1,41 @@
+# Risk assessment matrix (operator worksheet)
+# Priority flags are from CSA PP-26-4956 §1 and the 2 Dec 2026 NSA press release.
+# Scores from pqc-audit merge are a local heuristic, not an official formula.
+
+schema_version: "1.0"
+disclaimer: >
+  Heuristic aid for triage. Not an NSA/CISA/CNSS scoring system.
+
+priority_flags:
+  - id: long_lived_data
+    question: "Does captured ciphertext need to stay confidential for many years?"
+    source: "CSA §1; NSA press release (harvest-now-decrypt-later)"
+  - id: mission_critical
+    question: "Would signature or confidentiality failure halt a mission or safety function?"
+    source: "CSA §1, §6"
+  - id: internet_facing
+    question: "Is the system reachable from the internet or a load balancer that is?"
+    source: "CSA §1, §2"
+  - id: widely_depended_on
+    question: "Do many other systems trust this PKI, IdP, update feed, or VPN?"
+    source: "CSA §1"
+  - id: firmware_or_hw_rot
+    question: "Is the algorithm in firmware signing or a hardware root of trust that is hard to update?"
+    source: "NSA press release, 2 Dec 2026"
+
+rows:
+  - asset_id: ""
+    current_algorithm: ""
+    cnsa_status: ""
+    flags:
+      long_lived_data: false
+      mission_critical: false
+      internet_facing: false
+      widely_depended_on: false
+      firmware_or_hw_rot: false
+    data_longevity_years: 0
+    heuristic_tier: P1  # P1 | P2 | P3 | P4
+    analyst_override: ""
+    rationale: ""
+    csa_action: 2
+    path_forward: ""

@@ -1,0 +1,39 @@
+# Crypto inventory (CSA §1)
+# Fill one asset block per product / service. Keep this file on-premises.
+schema_version: "1.0"
+generated_at: "YYYY-MM-DDTHH:MM:SSZ"
+organization: ""
+authorization_statement: >
+  The operator confirms that every asset below was in-scope for an authorized
+  assessment. This file must not leave the organization's control without a
+  data-handling review.
+
+assets:
+  - id: example-lb-01
+    product:
+      make: ""
+      model: ""
+      patch_level: ""
+    owner: ""
+    environment: production  # production | staging | development | lab
+    exposure: internet-facing  # internet-facing | internal
+    functions: []  # tls | ipsec | ssh | pki | code_signing | wifi | identity | firmware
+    where_used: ""
+    algorithms:
+      - usage: key_establishment  # key_establishment | signature | certificate | symmetric | hash
+        name: ""
+        parameters: ""
+        cnsa_status: ""  # cnsa_2_0 | cnsa_1_0 | hybrid_pqc | below_cnsa_1_0 | not_approved | unknown
+        quantum_vulnerable: false
+    flags:
+      long_lived_data: false
+      mission_critical: false
+      internet_facing: false
+      widely_depended_on: false
+      firmware_or_hw_rot: false
+    data_longevity_years: 0
+    notes: ""
+    remediation:
+      csa_action: 2
+      status: open  # open | in_progress | contained | remediated
+      path_forward: ""  # POA&M | hardware_refresh | cnsa_1_0_interim | pqc_upgrade
