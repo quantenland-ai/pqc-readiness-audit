@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "scanner": "pqc-audit-tls",
+  "generated_at": "2026-12-03T12:00:00Z",
+  "target": {"host": "www.example.com", "port": 443, "sni": "www.example.com"},
+  "negotiated": {
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "server_temp_key": "X25519, 253 bits"
+  },
+  "findings": [
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "TLSv1.3",
+      "usage": "protocol",
+      "detail": "Negotiated protocol TLSv1.3",
+      "evidence": "TLSv1.3",
+      "classification": {
+        "cnsa_status": "cnsa_2_0_path",
+        "display_name": "TLS 1.3",
+        "family": "tls",
+        "quantum_vulnerable": false,
+        "notes": "CSA §2: upgrade TLS-enabled servers to TLS 1.3 where possible; configure key establishment separately."
+      }
+    },
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "TLS_AES_256_GCM_SHA384",
+      "usage": "symmetric",
+      "detail": "Negotiated TLS cipher",
+      "evidence": "TLS_AES_256_GCM_SHA384",
+      "classification": {
+        "cnsa_status": "cnsa_2_0",
+        "display_name": "AES-256",
+        "family": "aes",
+        "quantum_vulnerable": false,
+        "notes": "CNSA 2.0 and CNSA 1.0 both specify AES with 256-bit keys."
+      }
+    },
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "X25519, 253 bits",
+      "usage": "key_establishment",
+      "detail": "Server ephemeral key / group",
+      "evidence": "X25519, 253 bits",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "X25519",
+        "family": "ecdh",
+        "quantum_vulnerable": true,
+        "notes": "X25519 is not a CNSA 1.0 (P-384) or CNSA 2.0 (ML-KEM-1024) parameter."
+      }
+    },
+    {
+      "source": "tls",
+      "asset": "www.example.com:443",
+      "algorithm": "P-256",
+      "bits": 256,
+      "usage": "certificate",
+      "detail": "Peer certificate public key",
+      "evidence": "NIST CURVE: P-256",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "P-256",
+        "family": "ec",
+        "quantum_vulnerable": true,
+        "notes": "CSA §1 lists elliptic curves other than P-384 or P-521 as not approved in CNSA 2.0 or 1.0."
+      }
+    },
+    {
+      "source": "ssh",
+      "asset": "git.example.com:22",
+      "algorithm": "ssh-ed25519",
+      "usage": "host_key",
+      "detail": "SSH host key of type ssh-ed25519",
+      "evidence": "ssh-ed25519",
+      "classification": {
+        "cnsa_status": "not_approved",
+        "display_name": "EdDSA",
+        "family": "eddsa",
+        "quantum_vulnerable": true,
+        "notes": "The advisory lists EdDSA as not approved in CNSA 2.0 or CNSA 1.0."
+      }
+    },
+    {
+      "source": "certs",
+      "asset": "/etc/pki/ca-trust/example-root.pem",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "usage": "certificate",
+      "detail": "Certificate public key",
+      "evidence": "Public-Key: (2048 bit)",
+      "classification": {
+        "cnsa_status": "below_cnsa_1_0",
+        "display_name": "RSA-2048",
+        "family": "rsa",
+        "quantum_vulnerable": true,
+        "notes": "CNSA 1.0 requires a minimum 3072-bit RSA modulus. CSA §3: verify RSA 3K or P-384 as the base size for roots."
+      }
+    }
+  ]
+}

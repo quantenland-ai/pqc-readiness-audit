@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: lint-and-test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest ruff
+          sudo apt-get update
+          sudo apt-get install -y shellcheck openssl openssh-client
+      - name: Ruff
+        run: |
+          ruff check skills/pqc-readiness-audit/scripts tests
+          ruff format --check skills/pqc-readiness-audit/scripts tests
+      - name: Shellcheck
+        run: shellcheck skills/pqc-readiness-audit/scripts/pqc-audit
+      - name: Skill frontmatter
+        run: python -m pytest tests/test_skill_frontmatter.py -q
+      - name: Tests
+        run: python -m pytest -q
+      - name: CLI smoke
+        run: |
+          python3 skills/pqc-readiness-audit/scripts/pqc_audit.py -q classify --algorithm ML-KEM-1024
+          set +e
+          python3 skills/pqc-readiness-audit/scripts/pqc_audit.py -q tls --host example.com --port 443
+          status=$?
+          set -e
+          test "$status" -eq 2

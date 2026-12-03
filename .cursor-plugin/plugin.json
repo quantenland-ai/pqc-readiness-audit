@@ -1,0 +1,22 @@
+{
+  "name": "pqc-readiness-audit",
+  "version": "1.0.0",
+  "description": "Local, read-only post-quantum cryptography readiness audit. Encodes NSA CSA Immediate Actions to Push Toward Post-Quantum (PP-26-4956) plus the December 2026 NSA/CISA statements.",
+  "author": {
+    "name": "Quantenland AI"
+  },
+  "homepage": "https://github.com/quantenland-ai/pqc-readiness-audit",
+  "repository": "https://github.com/quantenland-ai/pqc-readiness-audit",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pqc",
+    "post-quantum",
+    "cryptography",
+    "cnsa",
+    "tls",
+    "security",
+    "audit"
+  ],
+  "logo": "assets/logo.svg",
+  "skills": ["skills/pqc-readiness-audit"]
+}

@@ -1,0 +1,46 @@
+name: Bug report
+description: Report incorrect classification, scanner failure, or docs errors
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Do **not** attach production certificates, private keys, or customer inventories.
+        This project is not affiliated with NSA or CISA.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Commands, sanitized output, OS, openssl version (`openssl version`).
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Does this contradict a cited source?
+      options:
+        - "No / unsure"
+        - "CSA PP-26-4956"
+        - "NSA press release (2 Dec 2026)"
+        - "ONCD/NSA/CISA joint statement"
+        - "Other cited resource"
+  - type: checkboxes
+    id: auth
+    attributes:
+      label: Authorization
+      options:
+        - label: I only scanned systems I am allowed to assess, and I have sanitized the report.
+          required: true

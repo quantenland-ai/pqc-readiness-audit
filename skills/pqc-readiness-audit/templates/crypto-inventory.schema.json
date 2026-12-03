@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/quantenland-ai/pqc-readiness-audit/templates/crypto-inventory.schema.json",
+  "title": "PQC crypto inventory",
+  "description": "CSA PP-26-4956 §1 inventory: products, owners, algorithms, and priority flags.",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "organization": { "type": "string" },
+    "authorization_statement": { "type": "string" },
+    "summary": { "type": "object" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "asset": { "type": "string" },
+          "product": {
+            "type": "object",
+            "properties": {
+              "make": { "type": "string" },
+              "model": { "type": "string" },
+              "patch_level": { "type": "string" }
+            }
+          },
+          "owner": { "type": "string" },
+          "environment": { "type": "string" },
+          "exposure": { "type": "string" },
+          "functions": { "type": "array", "items": { "type": "string" } },
+          "algorithms": { "type": "array" },
+          "flags": { "type": "object" },
+          "data_longevity_years": { "type": ["integer", "null"] },
+          "findings": { "type": "array" },
+          "risk": { "type": "object" },
+          "remediation": { "type": "object" }
+        }
+      }
+    },
+    "findings": { "type": "array" },
+    "quantum_vulnerable_tracker": { "type": "array" }
+  }
+}

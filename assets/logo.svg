@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PQC Readiness Audit">
+  <rect width="128" height="128" rx="24" fill="#0B1F33"/>
+  <path d="M64 18 L104 36 V70 C104 92 86 108 64 116 C42 108 24 92 24 70 V36 Z" fill="#12344F" stroke="#3DDC97" stroke-width="3"/>
+  <circle cx="64" cy="62" r="18" fill="none" stroke="#7EE0FF" stroke-width="3"/>
+  <circle cx="64" cy="62" r="4" fill="#3DDC97"/>
+  <circle cx="88" cy="44" r="3" fill="#7EE0FF"/>
+  <circle cx="42" cy="50" r="2.5" fill="#3DDC97"/>
+  <circle cx="86" cy="78" r="2" fill="#7EE0FF"/>
+  <text x="64" y="98" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E8F6FF">PQC</text>
+</svg>

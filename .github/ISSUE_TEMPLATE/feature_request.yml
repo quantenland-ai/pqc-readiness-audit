@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a scanner, classification, or documentation improvement
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What inventory gap or workflow pain does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: sources
+    attributes:
+      label: Source discipline
+      options:
+        - label: I will not invent CNSA/NIST requirements beyond the cited December 2026 documents; extra context will be labeled background.
+          required: true
+        - label: The feature stays local, read-only, and telemetry-free.
+          required: true

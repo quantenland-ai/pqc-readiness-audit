@@ -1,0 +1,16 @@
+{
+  "name": "pqc-readiness-audit",
+  "owner": {
+    "name": "Quantenland AI"
+  },
+  "metadata": {
+    "description": "Local post-quantum cryptography readiness audit skill and CLI"
+  },
+  "plugins": [
+    {
+      "name": "pqc-readiness-audit",
+      "source": ".",
+      "description": "Inventory cryptography, classify against CNSA 1.0/2.0, and produce a PQC remediation report — locally, with no telemetry."
+    }
+  ]
+}

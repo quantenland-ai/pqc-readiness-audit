@@ -1,0 +1,11 @@
+"""Sample config used only as a scanner fixture."""
+
+TLS_VERSION = "TLS 1.2"
+CERT_ALG = "RSA-2048"
+CURVE = "P-256"
+SSH_HOST_KEY = "Ed25519"
+KEM = "X25519MLKEM768"
+TARGET = "ML-KEM-1024"
+SIGN = "ML-DSA-87"
+LEGACY = "DSA"
+GROUP = "IKE group 22"
